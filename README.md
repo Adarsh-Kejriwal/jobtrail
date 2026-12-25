@@ -31,7 +31,7 @@ Needs a local MongoDB or a MongoDB Atlas connection string.
     cd client && npm install && npm run dev            # http://localhost:5173
 
 ## Testing
-`cd server && npm test` covers validation, malformed JSON and invalid ids. It does not touch a database.
+`cd server && npm test` covers validation, malformed JSON, invalid ids, and create, update and delete against a separate test database. The database tests need MongoDB and a test connection setting.
 
 Manual checklist:
 - [ ] Add, then refresh: the record persists
@@ -42,20 +42,19 @@ Manual checklist:
 ## Known limitations
 - No login: everyone using the server shares one list
 - No pagination
-- No automated database or UI tests
+- No automated UI tests
 - Development setup only (the server does not serve the built client)
 
 ## Screenshots
-_TODO: add screenshots of the list, the form and a validation error._
+![Application list and form](screenshots/app.png)
+![Error message](screenshots/error.png)
 
 ## AI development experience
-Claude (Anthropic) generated the initial code and documentation.
+Claude (Anthropic) generated the initial code and documentation, and helped me review Code0's answers. I used the Code0 VS Code extension, connected through OpenRouter, for the activities below.
 
 ### Code0 activities
-_TODO: fill in only after doing each one._
-
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
-| 1. | | | |
-| 2. | | | |
-| 3. | | | |
+| Traced a status change | Mapped the path from the React dropdown to MongoDB. A follow-up question was needed to explain the list reload | Changed a status in the running app and confirmed the list updated | Understood the flow. Code0's explanation left out the 250 ms delay before reloading |
+| Added database tests | Planned and added create, update and delete tests with a separate test database | Reviewed the plan and found a delete check using a missing route and a test database setting that would not load. Ran `npm test` | Database tests added, and `npm test` passes |
+| Explained validation and error handling | Described the checks in the schema and routes, and how errors reach the screen | Read the named files, then stopped the server and saw an error message | Understood where input is validated and how failures are shown |
