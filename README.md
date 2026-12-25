@@ -50,8 +50,7 @@ Manual checklist:
 ![Error message](screenshots/error.png)
 
 ## AI development experience
-Claude (Anthropic) generated the initial code and documentation, and helped me review Code0's answers. I used the Code0 VS Code extension, connected through OpenRouter, for the activities below.
-
+I used the Code0 VS Code extension, connected through OpenRouter, for the activities below.
 ### Code0 activities
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
