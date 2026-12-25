@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; font-family: 'Trebuchet MS', sans-serif; }
+* { box-sizing: border-box; }
+main { max-width: 60rem; margin: auto; padding: 1rem; display: grid; gap: 2rem; grid-template-columns: 18rem 1fr; align-items: start; }
+header, .error { grid-column: 1 / -1; margin: 0; }
+h1 { margin-bottom: 0; }
+form { display: grid; gap: .75rem; }
+label, small { display: grid; gap: .25rem; }
+input, select, textarea, button { font: inherit; padding: .5rem; }
+button { background: #1f5fbf; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+button.quiet { background: none; color: inherit; border: 1px solid gray; }
+.error { border: 2px solid #c33; padding: .75rem; }
+.filters, .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filters input { flex: 1; }
+ul { list-style: none; padding: 0; }
+li { border-left: 6px solid #1f5fbf; padding: .75rem; margin-bottom: 1rem; display: grid; gap: .5rem; overflow-wrap: anywhere; }
+li[data-status='Interview'] { border-color: #d08a00; }
+li[data-status='Offer'] { border-color: #238a4b; }
+li[data-status='Rejected'] { border-color: gray; }
+@media (max-width: 42rem) { main { grid-template-columns: 1fr; } }
